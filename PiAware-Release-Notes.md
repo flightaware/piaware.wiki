@@ -1,3 +1,28 @@
+piaware 1.14-1
+---
+* faup1090 now exits if it loses its connection.
+
+Before this if dump1090 restarted for some reason then faup1090 would sit there idefinitely and passing no data to piaware, even after dump1090 came back.  Hat tip to Oliver Jowett (github user "mutability") for the fix.
+
+* faup1090 services table bug fix
+
+A mistake in how the services table was defined in faup1090 caused faup1090 to go past the end of the table when initializing and manipulating the TCP listening port.  It's a wonder it didn't cause a coredump.  Hat tip again to Oliver Jowett for pointing out the bug...
+
+* Certificate validation failures on some other Linux systems' version of OpenSSL have been fixed.  Hat tip to John Carroll (FA user johncarroll944) for the fix.
+
+* Picked up numerous upstream dump1090 improvements and bug fixes, mostly by Oliver Jowett, through Malcolm Robb's dump1090 on github:
+
+  * Improved client EOF handling.
+
+  * Check if bit correction happened before bailing out due to a bad CRC.
+
+  * Prefer to use global CPR decoding where possible.
+
+  * Add --stats-every option, add sample block counters
+
+  * Better error reporting if dump1090 is unable to bind a listening port.
+
+
 piaware 1.13-1
 ---
 
