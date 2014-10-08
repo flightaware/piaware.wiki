@@ -1,5 +1,7 @@
 piaware 1.14-1
 ---
+Mon, 06 Oct 2014 16:50:47 +0000
+
 * faup1090 now exits if it loses its connection.
 
 Before this if dump1090 restarted for some reason then faup1090 would sit there idefinitely and passing no data to piaware, even after dump1090 came back.  Hat tip to Oliver Jowett (github user "mutability") for the fix.
@@ -25,6 +27,7 @@ A mistake in how the services table was defined in faup1090 caused faup1090 to g
 
 piaware 1.13-1
 ---
+Mon, 30 Sep 2014 12:49:09 +0000
 
 * piaware can now login without a FlightAware user's username and password having been pre-configured on the Raspberry Pi.
 
@@ -193,4 +196,3 @@ dump1090 and the number of messages sent to FlightAware, one minute after
 startup and every five minutes thereafter.  Previously it logged for
 each thousand messages received and thousand messages sent the frequency
 of which could be highly variable based on location and time of day.
-
