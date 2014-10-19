@@ -1,4 +1,13 @@
-piaware 1.14-1
+piaware 1.15
+---
+
+* Piaware will now attempt to restart dump1090 if no messages are received in an hour.
+
+* Multiple adept servers are now tried, round-robin.  The IP of the FlightAware server is now listed as well as the hostname.  (This allows connection in some cases where there are DNS problems on the local host.)
+
+* Some addition versions of Linux are now supported.  (thanks to github user brookst (Tim Brooks) for this)
+
+piaware 1.14
 ---
 Mon, 06 Oct 2014 16:50:47 +0000
 
