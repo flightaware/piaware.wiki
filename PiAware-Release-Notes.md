@@ -1,3 +1,17 @@
+piaware 1.16
+---
+
+* Reworked problem detection and restart logic: Piaware will now reliably attempt to restart dump1090 if no messages are received in an hour and piaware can find a startup script for dump1090 in /etc/init.d to restart it
+  with.
+
+* Piaware will now attempt to start dump1090 if no ADS-B producer program is seen listening for connections on port 30005 (the "Beast" binary data port) for more than six minutes.
+
+* Most piaware messages logged locally are now also forwarded to FlightAware.  This will greatly help with debugging and users will soon be able to retrieve the last few hours of log messages via the FlightAware website.
+* New remote update capability for updating Raspbian and piaware.
+Automatic and manual updates are supported.  Both can be enabled or disabled on the device using piaware-config and auto updates can be disabled by the user through the FlightAware website.  If enabled the user will be able to issue manual updates through the FlightAware website, updating PiAware, other Debian packages, and the operating system and boot firmware as well as rebooting and restarting piaware and dump1090.
+
+* If the connection is lost with the FlightAware server then the reconnect interval is randomized between 60 and 120 seconds rather than hard-set at 60 seconds to ease the server load when the adept server is restarted and a thousand plus piaware hosts all reconnect at the same time
+
 piaware 1.15
 ---
 
