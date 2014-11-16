@@ -11,7 +11,7 @@ Here's a summary of the changes from the default version of Raspbian.
 * The wolfram-engine package is removed, freeing more than 400 MB of storage.
 * A few handy packages have been installed using apt-get such as the Tool command language (Tcl), git, automake, cmake, screen, kermit, telnet and rsync.
 * The /tmp filesystem is configured to run out of RAM to reduce I/O to the SD card.
-* The filesystem check program is configured to try to fix any problems without asking the user to confirm.
+* The filesystem check program is configured to try to fix any problems without asking the user to confirm. (This makes your Raspberry Pi more likely to boot successfully after a power failure.)
 * Higher USB current limit on Raspberry Pi Model B Plus is enabled.
 * HDMI output is configured even if no HDMI monitor is detected at boot time.
 * Swapping to the SD card is disabled.  (Although this saves wear on the SD card, if the system runs out of memory it will crash.)
