@@ -1,10 +1,10 @@
 piaware 1.17
 ---
-* Add support for Raspberry Pi Model A devices that are connecting with WiFi without an Ethernet device or Ethernet MAC address.
-
-* Improved connection / re-connection handling and stability
+* Improved connection / re-connection handling and stability (important update)
 
 * Bug fix for handling of server messages / logging
+
+* Add support for Raspberry Pi Model A devices that are connecting with WiFi without an Ethernet device or Ethernet MAC address.
 
 * Support for -showtraffic debugging option
 
