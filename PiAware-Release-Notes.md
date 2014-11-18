@@ -1,3 +1,15 @@
+piaware 1.17
+---
+* Add support for Raspberry Pi Model A devices that are connecting with WiFi without an Ethernet device or Ethernet MAC address.
+
+* Improved connection / re-connection handling and stability
+
+* Bug fix for handling of server messages / logging
+
+* Support for -showtraffic debugging option
+
+* Do not consider issuer of SSL certificate, in light of potential changes during SSL cert renewal.
+
 piaware 1.16
 ---
 
