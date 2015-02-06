@@ -13,6 +13,8 @@ piaware 1.20-1
 
 * Bug fix to make renaming /tmp/piaware.out to /tmp/piaware.out.yesterday to be more likely to occur on the UTC day boundary.
 
+* "pi" user's password on SD card image has been changed from the default "raspberry" to "flightaware" to help thwart possible automated attacks against Raspberry Pi devices running with the default account and password.
+
 piaware 1.19-3
 ---
 
