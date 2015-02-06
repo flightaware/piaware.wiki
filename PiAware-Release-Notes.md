@@ -1,19 +1,19 @@
 piaware 1.20-1
 ---
 
-* Greatly improved range and message rate by configuring dump1090 to use auto-gain rather than max gain ("--gain -10" added to dump1090 arguments). Sites allowing remote upgrade will be upgraded automatically.  People running their own copies of dump1090 are advised to add "--gain -10" to their dump1090 command line arugments to obtain these same improvements.
+* Greatly improved range and message rate by configuring dump1090 to use auto-gain rather than max gain (**--gain -10** added to dump1090 arguments). Sites allowing remote upgrade will be upgraded automatically.  People running their own copies of dump1090 are advised to add **--gain -10** to their dump1090 command line arugments to obtain these same improvements.
 
-* Allow piaware to upgrade a package (piaware or dump1090) even if the current version can't be determined, like when it isn't installed. Since previous versions of the piaware bootable image shipped with dump1090 but dump1090 wasn't installed as a dpkg, piaware can't upgrade dump1090 through the manual or automatic installer.
+* Allow piaware to upgrade a package (piaware or dump1090) even if the current version can't be determined, like when it isn't installed. Since previous versions of the piaware bootable image shipped with dump1090 but dump1090 wasn't installed as a dpkg, piaware versions prior to 1.20 can't upgrade dump1090 through the manual (user-triggered) or automatic (flightaware-triggered) upgrade process.
 
-* Make piaware exit if it asks for a restart of itself but didn't die.
+* Make piaware exit if it asks for a restart of itself but didn't die. In some cases upgrading could leave two copies of piaware running at the same time.
 
 * piaware's process ID number is now logged in piaware shutdown messages so the log isn't confusing if the old version is still exiting while the new one is already running.  (People upgrading from 1.19-3 will still see the potentially confusing messages; future upgrades from 1.20-1 will have clearer log messages.)
 
-* When piaware is looking for a dump1090 control script in /etc/init.d, make sure it prefers like fadump1090.sh to fadump1090.sh.dpkg-old.
+* When piaware is looking for a dump1090 control script in /etc/init.d, make sure it prefers like **fadump1090.sh** to **fadump1090.sh.dpkg-old**.
 
-* Bug fix to make renaming /tmp/piaware.out to /tmp/piaware.out.yesterday to be more likely to occur on the UTC day boundary.
+* Bug fix to make renaming **/tmp/piaware.out** to **/tmp/piaware.out.yesterday** to be more likely to occur on the UTC day boundary.
 
-* "pi" user's password on SD card image has been changed from the default "raspberry" to "flightaware" to help thwart possible automated attacks against Raspberry Pi devices running with the default account and password.
+* "pi" user's password on SD card image has been changed from the default **raspberry** to **flightaware** to help thwart possible automated attacks against Raspberry Pi devices running Raspbian with the default account and password.
 
 piaware 1.19-3
 ---
