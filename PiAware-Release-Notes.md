@@ -1,10 +1,80 @@
+piaware 1.20-1
+---
+
+* Greatly improved range and message rate by configuring dump1090 to use auto-gain rather than max gain ("--gain -10" added to dump1090 arguments). Sites allowing remote upgrade will be upgraded automatically.  People running their own copies of dump1090 are advised to add "--gain -10" to their dump1090 command line arugments to obtain these same improvements.
+
+* Allow piaware to upgrade a package (piaware or dump1090) even if the current version can't be determined, like when it isn't installed. Since previous versions of the piaware bootable image shipped with dump1090 but dump1090 wasn't installed as a dpkg, piaware can't upgrade dump1090 through the manual or automatic installer.
+
+* Make piaware exit if it asks for a restart of itself but didn't die.
+
+* piaware's process ID number is now logged in piaware shutdown messages so the log isn't confusing if the old version is still exiting while the new one is already running.  (People upgrading from 1.19-3 will still see the potentially confusing messages; future upgrades from 1.20-1 will have clearer log messages.)
+
+* When piaware is looking for a dump1090 control script in /etc/init.d, make sure it prefers like fadump1090.sh to fadump1090.sh.dpkg-old.
+
+* Bug fix to make renaming /tmp/piaware.out to /tmp/piaware.out.yesterday to be more likely to occur on the UTC day boundary.
+
+piaware 1.19-3
+---
+
+* The 1.19-2 package was corrupted.  We always bump the version for every change due to CDN caching and whatnot.
+
+piaware 1.19-2
+---
+
+* Compress the ADS-B messages, not just the non-ADS-B messages.
+
+piaware 1.19-1
+---
+
+* New compression techniques reduce upstream bandwidth by 2/3rds without filtering any additional messages.
+
+* Disconnect from the server after many unrecognized server messages.
+
+* Report full version when running piaware -v to get version number.
+
+* Remove raspi-copies-and-fills from dependencies.  This makes the piaware Debian package compatible with more systems not based on Raspberry Pi.
+
+piaware 1.18-2
+---
+
+* Principally this release is to bump the version number because the 1.18-1 SD card image zip file was corrupt.
+
+* Reload adept config on update request in case piaware-config has been run and used to change something since piaware last started.
+
+piaware 1.18-1
+---
+
+* Fix "too many nested evaluations" error on systems without an eth0 device.
+
+* Include full piaware version (like 1.18-1 vs just 1.18) in login message.
+
+* Cache the mac address once it is known, for performance.
+
+piaware 1.17-2
+---
+
+* Fix bug in reconnecting after receiving an unrecognized message from the server.
+
+* Get a mac address from alternate source like wlan0 if no eth0 is present
+
+* Don't invoke rpi-update as part of a full update.
+
+piaware 1.17-1
+---
+
+* Disconnect/reconnect after detecting an error in a server message. Although we don't believe the runaway logging is caused by a server message, whatever the cause this should interrupt the runaway.
+
+* After disconnecting from the server wait 60 seconds before reconnecting. Again the goal here mainly is to slow things down.
+
+* Don't continue through the server message handler if we get an error reading from the server socket.
+
+* Don't try to log errors about messages theoretically received from the server, back to the server.
+
+* Add a -showtraffic option to piaware to aid debugging.
+
 piaware 1.17
 ---
 * Improved connection / re-connection handling and stability (important update)
-
-* Bug fix for handling of server messages / logging
-
-* Support for -showtraffic debugging option
 
 * Do not consider issuer of SSL certificate, in light of potential changes during SSL cert renewal.
 
