@@ -1,3 +1,169 @@
+piaware 2.1-5
+---
+
+* Start the liveness timer immediately on login.  (Otherwise if we lose the connection in the time between logging in and receiving the first alive message, we might never notice.)
+
+* Correctly handle errors that happen during socket creation such as DNS lookup failures.
+
+piaware 2.1-4
+---
+
+* Make connection attempts asynchronously.
+
+* Overhaul connection timers to make them more robust.
+
+* Report ID / VERSION_ID / VERSION from /etc/os-release to provide for concurrent support of both the current "wheezy" version of Debian and the future "jessie" version.
+
+* Catch failures of get_default_gateway_interface_and_ip as they are nonfatal for us.  (We just get a little less info.)
+
+* Install new SSL CAs.
+
+* Log more data in the event of TLS negotiation failures.
+
+* Add modern SSL validation; support expanding network/hostnames.
+
+* Failed SSL certificate validation no longer causes piaware to terminate.
+
+* Clean up and improve log messages.
+
+piaware 2.1-3
+---
+
+* Change the default port for MLAT output to 30104.  This fixes it so we don't automatically connect to a local dump1090 that wasn't built to understand MLAT and misinterpret what it tells us.
+
+* Reset locale settings before running netstat so we get predictable output.  (With a non-English locale netstat might report unexpected values for the connection states, confusing piaware's netstat parser.)
+
+* Provide extra protection against looping back MLAT results.
+
+* Pass --stdout to faup1090 to provoke an error if it's an old version.
+
+* Run helpers from /usr/lib/piaware/helpers/
+
+* When piaware is restarting itself, remove the pidfile first thing so the restart can replace it.
+
+* Changed name of query_dpkg_name_and_version function to query_dpkg_names_and_versions, making it report on all dump1090-alike packages.
+
+* Clean up dpkg querying.
+
+* Use advisory file locking of the piefile to avoid running duplicate piawares.
+
+* Include dump1090 package version in the login message piaware sends when connecting to the server.
+
+* Set system service file to not be chmodded "executable" as it is not required for them to be.
+
+* Fix the system sservice script to reference FlightAware as one word.
+
+* Update "failsafe" IP addresses used to connect when DNS lookups are failing.
+
+* After a successful login, start again from the beginning of the host list the next time we try to login.
+
+* Try piaware.flightaware.com twice before using the failsafe IPs.  (Often the very first connect attempt after a reboot will fail because the network is not fully up yet.  Trying the DNS name a second time a bit later, after the network is up, tends to work, and avoids using the failsafe IPs unnecessarily.
+
+* Update docs.
+
+piaware 2.1-2
+---
+
+* Add piaware-config -mlatResultsFormat argument.  This takes a list of output formats to pass as --results parameters to fa-mlat-client.  Each item is passed as a separate --results <foo> argument.  If provided, overrides the default ("beast,connect,localhost:30004").  Setting it to "default" resets it to the default.
+
+* Don't wait on the "die" variable if it's already set.
+
+* Cleanup obsolete status checks on port 10001 and fix piaware-status program accordingly.
+
+* Minor doc updates.
+
+piaware 2.1-1
+---
+
+* Add --retry 5 arguments when we run the Linux start-stop-daemon so we check that piaware actually died and kill it if not.
+
+* When piaware is restarting itself, the currently running program hangs around and waits to be killed by the new one.  It used to use the sleep system call to wait but this caused problems receiving the signal from the newly started program.  We now use after and vwait to keep the event loop alive while waiting.
+
+* Added mlatResults config option, default on.
+
+* CPU load is now reported in the health message.
+
+* Update fa-mlat-adept arguments in support of the new option parsing.
+
+* Preserve clock from faup1090 and include as sent_at if the faup1090 timestamp is >1 second different from the current time.
+
+* Always run faup1090 -- this assumes the new version of faup1090 that writes to stdout is used and starts it via a piped open.
+
+* Considerable simplification of the restart/connect logic now that it doesn't have to worry about various combinations of who's on which port.
+
+* Separate the read, write, and behavioral parts of location updating so we can read the config on startup, write it when it changes, and trigger behavior as needed easily.
+
+piaware 2.0-7
+---
+
+* No code changes; this release was probably due to a CDN problem.
+
+
+piaware 2.0-6
+---
+
+* Manually buffer output for up to 200 ms so we group writes together into fewer TCP segments to reduce upstream bandwidth usage.
+
+piaware 2.0-5
+---
+
+* Do a better job of picking which dump1090 init script to run when more than one is present and invoke it in a more standard way.
+
+* Log full piaware version when starting.
+
+* Close config file after reading it.
+
+* Use native capability to delete a file rather than running a program.
+
+piaware 2.0-4
+---
+
+* Keep event loop alive active while piaware is downloading a file over http/https.
+
+* Raised http/https transfer timeout from 15s to 900s so sites on slow connections don't timeout while downloading software updates.
+
+* Site latitude and longitude are stored locally if provided by the server.
+
+* Detect and report if dump1090 is run with command line arguments known to cause packets containing errors to be accepted, producing erroneous position reports.
+
+* Various typo and grammar fixes, etc.
+
+piaware 2.0-3
+---
+
+* MLAT client now receives host/port/key list for UDP transport configuration from the server.
+
+* MLAT client start/restart code now more robust, closing a corner case where we sometimes started a second client by accident.
+
+* Ensure MLAT client logging respects log rotation.  This keeps MLAT log messages from being lost after piaware has been up for a while.
+
+piaware 2.0
+---
+
+* Multilateration ("MLAT") now supported!
+
+* netstat now invoked with --numeric so it doesn't hang or timeout with slow or broken DNS.
+
+* piaware command line now accepts "-serverhosts" argument to facilitate testing new server code.
+
+* A double-reconnect scenario that can occur after a connection failure has been fixed.
+
+* MLAT message payloads are now compressed.
+
+* Makefile improvements in support of packaging.
+
+* Identified version now pulled from the package itself.
+
+* Server connections are now made to a DNS CNAME of piaware.flightaware.com
+
+* default password for "pi" account changed away from the Raspberry Pi default one.
+
+* offsets between pi clock and server-sent "alive" messages are now logged.
+
+* More robust/compatible recognition of listening processes bound to localhost
+
+* typo and grammar fixes
+
 piaware 1.20-1
 ---
 
