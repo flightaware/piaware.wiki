@@ -1,3 +1,90 @@
+piaware 3.6.3
+---
+* Fixes bug in the port 30003 output format
+* Supports new SkyView updates in latest dump1090 that include "extended Mode S" data
+
+piaware 3.6.2
+---
+* A new data feed option is available for getting data from your device. This option provides JSON data in the same format as FlightAware’s commercial “Firehose” product. This is only for advanced users that want to write custom software that uses the data from their device in this format.
+* SD card image now supports Raspbian Stretch
+
+piaware 3.6.1
+---
+* Bug fixes and improvements
+
+piaware 3.6.0
+---
+* Bug fixes and improvements
+
+piaware 3.5.3
+---
+* piaware: Fix a file descriptor leak when running on some non-Pi hardware
+* piaware: Report current feeder ID from piaware-status
+* fa-mlat-client: Fix complaints about out of order timestamps when mlat results are looped back
+* fa-mlat-client: Fix a minor unit conversion error
+* fa-mlat-client: Increase the size of socket listen queues to avoid false synflood detection
+
+piaware 3.5.1
+---
+* PiAware – make connections to FlightAware more robust for scalability/reliability
+
+piaware 3.5.0
+---
+* SD card image updated new kernel/bootloader packages (this adds support for the Pi Zero W)
+* SD card image and package-based install updated to add PiAware Skyview user interface (dump1090 map view)
+* Supports latest Skyview changes in dump1090
+
+piaware 3.3.0
+---
+* New config option: mlat-results-anon (default “yes”). Set to “no” to disable sending MLAT results for blocked aircraft.
+* New command-line options: -configfile, -cachedir. Can be used to run multiple copies of piaware on a single host by pointing each piaware at a different config file and cachedir.
+* Updated Mode A/C support:
+* New config option: allow-modeac (default “yes”). If enabled, dump1090-fa will decode Mode A/C if a client requests it via the Beast command protocol. Decoding Mode A/C requires additional CPU; this option may need to be disabled on low power devices. Upgrades on a Pi Zero or Pi 1 will set this to “no” during the upgrade. There is no display of Mode A/C data on the dump1090-fa web interface.
+* Major improvements to the Mode A/C decoder. Greatly reduced dump1090 CPU load when processing Mode A/C data in a busy environment.
+* Updated FlightAware’s aircraft static data export used by dump1090.
+* Allow skipping the web map history load on slow connections by appending “#nohistory” to the map URL.
+* Replacing the desktop login prompt, after booting a simple text-mode status screen will be displayed
+* The sdcard image no longer enables ssh by default for security reasons.
+* Various other bug fixes and tweaks.
+
+piaware 3.1.0
+---
+* piaware-config.txt now supports configuration values with special characters by enclosing them in quotes. This is primarily to support WiFi configuration. See comments in piaware-config.txt for details.
+* Improvements to data decoding to prefer Extended Squitter data over non-ES Mode S data when both are available; this improves accuracy of reported data.
+* Improved reliability of air/ground detection.
+* Various minor bug fixes and tweaks.
+* And the Big News: major improvements to the dump1090 web interface!
+* Add NEXRAD weather layer (USA only)
+* Aircraft information moves to drag-able pop-up
+* Data table (sidebar) is resize-able and expandable/collapsible
+* New and improved hyperlinks to flightaware.com 82 aircraft data
+* Configurable units of measure display (Imperial, metric, aeronautical)
+* Filter aircraft by altitude
+* Option to show all aircraft tracks
+* Improved aircraft icons on map
+* Improved aircraft type/registration database to include more publicly available data
+* Computed aircraft registration numbers (from ICAO address) for countries with predictable mappings (e.g., USA)
+* Various look and feel improvements for usability
+
+piaware 3.0.4
+---
+* Auto upgrade from 3.0.3 supported.
+* Added support for additional wireless devices’ firmware.
+* Added support for hidden wireless network SSIDs.
+
+piaware 3.0
+---
+* Integrated WiFi support – Easy wifi configuration without requiring attached monitor/keyboard/mouse or wired network connectivity
+* New OpenLayer Maps for local flight mapping - Avoids requirement for users to obtain Google Maps API keys and adds local map support for users in China
+* Range rings and aircraft distance from receiver site
+* Country flags
+* Aircraft type and registration, when known
+* Updates dump1090 to align with the latest dump1090-mutability release which includes a substantially better Mode S decoder than PiAware 2
+* Adds support for receiver devices other than RTL-SDR dongles such as Beast, Radarcape and other external receivers (for advanced users)
+* Adds a new configuration utility to ease setup and customization (for advanced users)
+* Improves the update capabilities so you can easily receive future enhancements
+* Adds a new PiAware status web page for easy status review at-a-glance and quick access to the local map view (for advanced users, this is on HTTP port 80 and port 8080 redirects here)
+
 piaware 2.1-5
 ---
 
