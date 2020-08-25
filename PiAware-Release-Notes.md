@@ -1,3 +1,47 @@
+piaware 3.8.1
+---
+* Require a tcl-tls version that has the fastpath workaround
+
+piaware 3.8.0
+---
+* Add Buster build support
+* Retire wheezy build support
+* Add build rule for Ubuntu Disco (not officially supported) 
+* Correctly recognize Pi 4 wifi/ethernet interfaces by MAC address
+* Add "network-config-style" configuration option (used in sdcard images only)
+* Remove "flightaware-user" and "flightaware-password" configuration options;
+  PiAware sites should be associated with user accounts by visiting the
+  appropriate claim URL on the FlightAware website
+* Remove support for configuration files on removable USB media
+* When using an alternative configuration file (specified via "-config"),
+  ignore the standard configuration files entirely (/boot/piaware-config.txt,
+  /etc/piaware.conf)
+* Updates to the client/server communication protocol
+* Use faup1090 from dump1090-fa 3.8.0
+* Use faup978 from dump978-fa 3.8.0
+
+piaware 3.7.2
+---
+* SkyAware renaming
+* Relax itcl package requirement
+* Fix misleading 'Couldn't open socket' piaware-status error
+* Make piaware-status only report on enabled receiver types
+* Remove obsolete piaware-config "-status" option
+* Add Stratux dongle support
+* Separate receiver and uat-receiver-type config types
+
+piaware 3.7.1
+---
+* Fix gpsd bug
+* Add Mode S/UAT program status in status.json
+* Add support for separate Mode S and UAT radio indicators
+
+piaware 3.7.0
+---
+* Support for 978MHz UAT ADS-B via dump978-fa
+* Add a config option 'use-gpsd' to allow disabling the use of gpsd location info.
+* Use faup1090 from dump1090-fa 3.7.0
+
 piaware 3.6.3
 ---
 * Fixes bug in the port 30003 output format
